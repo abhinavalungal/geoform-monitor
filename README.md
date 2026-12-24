@@ -25,7 +25,14 @@ What each person sees and can change depends on their role and department.
 
 I shaped the Overview, Vessel Tracker, PIC Monitor and Data Quality workflows, aligned the source data, and contributed to sync, validation, missing-IMO fallback and data-quality monitoring. I also built the vessel handover, regulatory status and contract deliverables features.
 
-**Skills used in this project:** Full-Stack Development · JavaScript · Node.js · REST API Development · SQL & Database Design (PostgreSQL, indexing) · Authentication & Authorization · JWT · OAuth2 · Performance (response caching) · Testing (58 automated tests)
+### Skills used in this project
+
+| Area | Skills and where they show |
+|---|---|
+| **Backend** | ![Full-Stack Development](https://img.shields.io/badge/Full--Stack_Development-1f6feb?style=flat-square) ![JavaScript](https://img.shields.io/badge/JavaScript-1f6feb?style=flat-square) ![Node.js](https://img.shields.io/badge/Node.js-1f6feb?style=flat-square) ![REST API Development](https://img.shields.io/badge/REST_API_Development-1f6feb?style=flat-square)<br>Netlify serverless functions, connected to DNV Veracity and Microsoft Graph |
+| **Data** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0f766e?style=flat-square) ![SQL & Database Design](https://img.shields.io/badge/SQL_%26_Database_Design-0f766e?style=flat-square) ![Indexing](https://img.shields.io/badge/Indexing-0f766e?style=flat-square)<br>Vessel, data-quality, handover and regulatory tables on Supabase |
+| **Security** | ![Authentication & Authorization](https://img.shields.io/badge/Authentication_%26_Authorization-b45309?style=flat-square) ![JWT](https://img.shields.io/badge/JWT-b45309?style=flat-square) ![OAuth2](https://img.shields.io/badge/OAuth2-b45309?style=flat-square)<br>Supabase sign-in, admin checks and client-credentials tokens |
+| **Quality** | ![Testing](https://img.shields.io/badge/Testing-475569?style=flat-square) ![Performance](https://img.shields.io/badge/Performance-475569?style=flat-square)<br>58 automated tests on the business rules; vessel responses are cached |
 
 ## The problem
 
