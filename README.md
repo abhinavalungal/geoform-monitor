@@ -2,7 +2,13 @@
 
 **Emission reporting follow-up, automated.** GeoMonitor tells a maritime emissions team which vessels need action, who owns them and what is wrong with their regulatory data, without anyone checking vessel by vessel.
 
-> This describes the current GeoMonitor, whose source is private. The code in this repository is an [early version](#about-the-code-in-this-repository).
+**[Try the live demo](https://abhinavalungal.github.io/geoform-monitor/)** (early version, made-up fleet)
+
+> This page describes the current GeoMonitor, whose source is private. The code here is an [early version](#about-the-code-in-this-repository).
+
+## My role
+
+I shaped the Overview, Vessel Tracker, PIC Monitor and Data Quality workflows, aligned the source data, and contributed to sync, validation, missing-IMO fallback and data-quality monitoring.
 
 ## The problem
 
@@ -78,8 +84,6 @@ Sensitive values are masked.
 
 ## About the code in this repository
 
-An early single-page version: `index.html` reads and writes Supabase, with Excel / CSV upload, CSV export and an edit history. To run it:
+An early single-page version in `index.html` (Chart.js, PapaParse, SheetJS): fleet overview, vessel tracker with inline editing, PIC and issue views, Excel / CSV import and export. The demo runs on a made-up fleet with no database, and keeps edits in your browser.
 
-1. Create a Supabase project with `vessels` and `audit_log` tables. Do not rely on `schema.sql` as it stands: it is written in MySQL syntax and its columns differ from what the page uses. The page expects `field`, `old_val`, `new_val` and `by` in `audit_log` (plus `ts`), and also writes a `note` column to `vessels`.
-2. Point the page at your project URL and **publishable (anon) key**, with Row Level Security enabled.
-3. Serve the folder as a static site.
+To connect Supabase: run `schema.sql`, add Row Level Security policies that match your sign-in, then set `SB_URL` and `SB_ANON` (publishable key) in `index.html`.
