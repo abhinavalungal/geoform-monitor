@@ -2,7 +2,7 @@
 
 **Emission reporting follow-up, automated.** GeoMonitor tells a maritime emissions team which vessels need action, who owns them and what is wrong with their regulatory data, without anyone checking vessel by vessel. It also follows error fixes, vessel handovers, regulatory status and contract deliverables.
 
-> This page describes the current GeoMonitor, whose source is private. The code here is an [early version](#about-the-code-in-this-repository).
+> This page describes the current GeoMonitor, whose source is private. The code here is an early version.
 
 ![Overview](docs/screens/geomonitor-1-overview.png)
 
@@ -96,9 +96,3 @@ Sensitive values are masked.
 ![Vessel handovers, shown with made-up data](docs/screens/geomonitor-5-handover.png)
 
 *The handover screen is shown with made-up data.*
-
-## About the code in this repository
-
-An early single-page version in `index.html` (Chart.js, PapaParse, SheetJS): fleet overview, vessel tracker with inline editing, PIC and issue views, Excel / CSV import and export. With no database set, it runs on a made-up fleet and keeps edits in your browser.
-
-To connect Supabase: run `schema.sql`, add Row Level Security policies that match your sign-in, then set `SB_URL` and `SB_ANON` (publishable key) in `index.html`.
