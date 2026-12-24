@@ -25,7 +25,7 @@ What each person sees and can change depends on their role and department.
 
 ## My role
 
-I shaped the Overview, Vessel Tracker, PIC Monitor and Data Quality workflows, aligned the source data, and contributed to sync, validation, missing-IMO fallback and data-quality monitoring.
+I shaped the Overview, Vessel Tracker, PIC Monitor and Data Quality workflows, aligned the source data, and contributed to sync, validation, missing-IMO fallback and data-quality monitoring. I also built the vessel handover, regulatory status and contract deliverables features.
 
 ## The problem
 
