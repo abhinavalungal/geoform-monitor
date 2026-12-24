@@ -105,12 +105,13 @@ flowchart LR
 
 ## Screenshots
 
-Sensitive values are masked.
+Sensitive values are masked. In order: Vessel Tracker, PIC Monitor, Data Quality, Vessel handovers. Click one to see it full size.
 
-![Vessel Tracker](docs/screens/geomonitor-2-vessel-tracker.png)
-![PIC Monitor](docs/screens/geomonitor-3-pic-monitor.png)
-![Data Quality](docs/screens/geomonitor-4-data-quality.png)
-
-![Vessel handovers, shown with made-up data](docs/screens/geomonitor-5-handover.png)
+<p align="center">
+<a href="docs/screens/geomonitor-2-vessel-tracker.png"><img src="docs/screens/geomonitor-2-vessel-tracker.png" width="49%" align="top" alt="Vessel Tracker"></a>
+<a href="docs/screens/geomonitor-3-pic-monitor.png"><img src="docs/screens/geomonitor-3-pic-monitor.png" width="49%" align="top" alt="PIC Monitor"></a>
+<a href="docs/screens/geomonitor-4-data-quality.png"><img src="docs/screens/geomonitor-4-data-quality.png" width="49%" align="top" alt="Data Quality"></a>
+<a href="docs/screens/geomonitor-5-handover.png"><img src="docs/screens/geomonitor-5-handover.png" width="49%" align="top" alt="Vessel handovers, shown with made-up data"></a>
+</p>
 
 *The handover screen is shown with made-up data.*
