@@ -47,22 +47,34 @@ I shaped the Overview, Vessel Tracker, PIC Monitor and Data Quality workflows, a
 
 ```mermaid
 flowchart LR
-    A[Vessel reporting forms] -->|3x daily| C[(PostgreSQL)]
-    B[DNV Veracity checks] -->|hourly| C
-    C --> D[Status and error rules]
-    D --> E[Overview, Vessel Tracker, PIC Monitor]
-    D --> F[Data Quality and Error Solver]
-    A -->|new voyage| G[Email to PIC]
-    T[Team entries: handovers, status, deliverables] --> C
-    C --> H[Vessel Dictionary and Deliverables]
+    A["Vessel forms API"] -->|3x daily| I["Ingest job: dedupe and upsert"]
+    B["DNV Veracity API"] -->|hourly| S["Sync job: verify and reconcile"]
+    I --> C[(PostgreSQL)]
+    S --> C
+    T["Team entries: handovers, status, deliverables"] --> C
+    I -->|new voyage| G["Email to PIC"]
+    C --> E["Overview, Vessel Tracker, PIC Monitor"]
+    C --> F["Data Quality and Error Solver"]
+    C --> H["Vessel Dictionary and Deliverables"]
 ```
 
+### Data pipelines
+
+| Job | What happens |
+|---|---|
+| **Form ingest** | A scheduled serverless function fetches up to 15 vessels at once over a 45-day window, keeps one row per vessel and date, upserts, prunes old rows and logs the run. The window is wide because approvals are often signed off weeks after the report date |
+| **Voyage change** | Each run compares the latest voyage number with the stored one and emails the person in charge when it changes. A day with no voyage never overwrites it |
+| **Error sync** | Signs in with OAuth 2.0 and reads the DNV datasets in parallel, 1,000 rows a page. Repeated rows are dropped by hash and the total is checked against what DNV reports |
+| **Reconcile** | DNV only returns checks that are still failing, so an error is resolved when it is missing from a **complete** read. A partial read closes nothing and is logged |
+| **History** | A daily snapshot of open errors and a record of every sync run feed the trends |
+
 ### Approval status
+
 - Every active vessel is **current** (approved up to 6 days ago), **overdue** (more than 6 days) or has **no usable date**.
-- Forms are re-read over a 45-day window, so approvals signed off late are still picked up.
 - Fleet health rolls up by department (Emission, Performance, Pool), principal and PIC.
 
 ### Data quality
+
 The unit is a **vessel-period**: one vessel, in one regulation, for one reporting period.
 
 ```mermaid
@@ -76,7 +88,6 @@ flowchart LR
 ```
 
 - **Clean is strict:** nothing failing *and* the reporting period has ended. Until then it stays Pending.
-- **No false fixes:** errors are only closed after a complete read of the dataset. A partial or failed sync closes nothing and is logged.
 - **Honest trends:** errors that existed before tracking began count as the opening balance, not as new.
 - **Early warning:** unusual spikes in new errors and errors that come back are flagged.
 - **Turnaround:** median and average time from raised to resolved.
