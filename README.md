@@ -27,7 +27,7 @@ I shaped the Overview, Vessel Tracker, PIC Monitor and Data Quality workflows, a
 
 ### Skills used in this project
 
-| Area | Skills and where they show |
+| Area | Skills and highlights |
 |---|---|
 | **Backend** | ![Full-Stack Development](https://img.shields.io/badge/Full--Stack_Development-1f6feb?style=flat-square) ![JavaScript](https://img.shields.io/badge/JavaScript-1f6feb?style=flat-square) ![Node.js](https://img.shields.io/badge/Node.js-1f6feb?style=flat-square) ![REST API Development](https://img.shields.io/badge/REST_API_Development-1f6feb?style=flat-square)<br>Netlify serverless functions, connected to DNV Veracity and Microsoft Graph |
 | **Data** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0f766e?style=flat-square) ![SQL & Database Design](https://img.shields.io/badge/SQL_%26_Database_Design-0f766e?style=flat-square) ![Indexing](https://img.shields.io/badge/Indexing-0f766e?style=flat-square)<br>Vessel, data-quality, handover and regulatory tables on Supabase |
