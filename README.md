@@ -13,11 +13,11 @@
 | Report approvals | Whether each vessel is current, overdue or has no date |
 | Regulatory data errors | New, resolved and recurring errors, and how long each has been open |
 | Error fixes | Who reported it, the root cause, the corrective action and who resolved it |
-| Vessel handovers | Vessels taken over, handed over or renamed, with date, PIC and the other company |
+| Vessel handovers | Vessels taken over, handed over or renamed, with date, person in charge (PIC) and the other company |
 | Emission services | Services per vessel, service period, PIC and backup PIC |
 | Regulatory status | IMO DCS, IMO CII, EU MRV, EU ETS, UK MRV, UK ETS and FuelEU, by year |
-| Deliverables | Contract deliverables |
-| Team workload | Vessels and approval rate per person in charge (PIC) |
+| Deliverables | What each customer contract covers |
+| Team workload | Vessels and approval rate per PIC |
 | Gaps | Open remarks, and vessels missing an IMO number, PIC or department |
 | Account changes | A log of administrative actions |
 
