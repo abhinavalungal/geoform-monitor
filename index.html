@@ -2036,7 +2036,7 @@ function renderKPIs(){
   const apprRate=approved.length/n;           // 0–1: vessels approved ≤5d
   const critPenalty=crit.length/n;            // 0–1: critical vessels drag score down
   const remPenalty=issues.length/n;           // 0–1: open remarks drag score down
-  const healthRaw=Math.max(0,Math.min(100,Math.round((apprRate*0.60 - critPenalty*0.25 - remPenalty*0.15)*100)));
+  const healthRaw=Math.max(0,Math.min(100,Math.round((apprRate*0.60 + (1-critPenalty)*0.25 + (1-remPenalty)*0.15)*100)));
   const healthScore=active.length?healthRaw:0;
   const healthEl=document.getElementById('k-health');
   const healthSubEl=document.getElementById('k-health-sub');
