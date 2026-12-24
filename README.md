@@ -10,6 +10,8 @@
 
 I shaped the Overview, Vessel Tracker, PIC Monitor and Data Quality workflows, aligned the source data, and contributed to sync, validation, missing-IMO fallback and data-quality monitoring.
 
+![Overview](docs/screens/geomonitor-1-overview.png)
+
 ## The problem
 
 - Overdue and missing approvals were hard to spot across a fleet.
@@ -77,7 +79,6 @@ flowchart LR
 
 Sensitive values are masked.
 
-![Overview](docs/screens/geomonitor-1-overview.png)
 ![Vessel Tracker](docs/screens/geomonitor-2-vessel-tracker.png)
 ![PIC Monitor](docs/screens/geomonitor-3-pic-monitor.png)
 ![Data Quality](docs/screens/geomonitor-4-data-quality.png)
