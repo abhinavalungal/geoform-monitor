@@ -66,7 +66,7 @@ flowchart LR
 | **Voyage change** | Each run compares the latest voyage number with the stored one and emails the person in charge when it changes. A day with no voyage never overwrites it |
 | **Error sync** | Signs in with OAuth 2.0 and reads the DNV datasets in parallel, 1,000 rows a page. Repeated rows are dropped by hash and the total is checked against what DNV reports |
 | **Reconcile** | DNV only returns checks that are still failing, so an error is resolved when it is missing from a **complete** read. A partial read closes nothing and is logged |
-| **History** | A daily snapshot of open errors and a record of every sync run feed the trends |
+| **History** | A daily snapshot of open errors feeds the trends. Every sync run is recorded, so the dashboard shows when data last arrived |
 
 ### Approval status
 
