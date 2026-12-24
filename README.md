@@ -1,39 +1,85 @@
-# GeoMonitor (Geoform Monitor)
+# GeoMonitor
 
-A web dashboard for following up vessel emission reports: which vessels are approved, which are overdue, who the person in charge (PIC) is, and what is blocking them.
+**Emission reporting follow-up, automated.** GeoMonitor tells a maritime emissions team which vessels need action, who owns them and what is wrong with their regulatory data, without anyone checking vessel by vessel.
 
-## Features
+> This describes the current GeoMonitor, whose source is private. The code in this repository is an [early version](#about-the-code-in-this-repository).
 
-- **Overview**: approval status by principal, PIC workload, approval date distribution, top reporting issues and vessels needing attention.
-- **Vessel Tracker**: searchable fleet table with inline editing in Edit Mode.
-- **PIC view**: status breakdown and approval rate per PIC.
-- **Issues**: error heatmap, frequency ranking and month-on-month trend.
-- **Analytics**: approval rate by principal, turnaround, and issues raised vs resolved.
-- **Import and export**: upload Excel or CSV, export to CSV.
-- **Audit history**: a log of manual edits.
+## The problem
+
+- Overdue and missing approvals were hard to spot across a fleet.
+- Vessel status, approval age and follow-up context were spread across records.
+- Workload and performance were hard to compare between people in charge (PICs).
+- Regulatory data errors, new and resolved, had no clear view.
+
+## What is now automatic
+
+| Job | How GeoMonitor handles it |
+|---|---|
+| Finding the latest approval for each vessel | Vessel forms are pulled **three times a day**, so nobody works from yesterday's picture |
+| Checking regulatory data errors | DNV Veracity checks sync **every hour** for IMO DCS / CII, EU MRV, UK MRV and FuelEU Maritime |
+| Noticing that an error was fixed | It is marked resolved when DNV stops reporting it, and reopened if it returns |
+| Noticing a new voyage | Voyage numbers are compared on each refresh and the PIC is emailed |
+| Deciding what to look at first | Vessels are ranked by severity, number of errors and how long they have been open |
+| Explaining an error to someone | One click gives the finding, evidence, recommended action and documented fix |
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A[Excel / CSV upload] --> B[index.html dashboard]
-    B <--> C[(Supabase: vessels, audit_log)]
+    A[Vessel reporting forms] -->|3x daily| C[(PostgreSQL)]
+    B[DNV Veracity checks] -->|hourly| C
+    C --> D[Status and error rules]
+    D --> E[Overview, Vessel Tracker, PIC Monitor]
+    D --> F[Data Quality and Error Solver]
+    A -->|new voyage| G[Email to PIC]
 ```
 
-- `index.html` is the whole front end (Chart.js, PapaParse, SheetJS). It reads and writes Supabase through its REST API.
-- `netlify/functions/` holds a Node.js + PostgreSQL API. The current page does not call it.
+### Approval status
+- Every active vessel is **current** (approved up to 6 days ago), **overdue** (more than 6 days) or has **no usable date**.
+- Forms are re-read over a 45-day window, so approvals signed off late are still picked up.
+- Fleet health rolls up by department (Emission, Performance, Pool), principal and PIC.
 
-## Setup
+### Data quality
+The unit is a **vessel-period**: one vessel, in one regulation, for one reporting period.
 
-1. Create a Supabase project with `vessels` and `audit_log` tables. Do not rely on `schema.sql` as it stands: it is written in MySQL syntax and its columns differ from what the page uses. The page expects `field`, `old_val`, `new_val` and `by` in `audit_log` (plus `ts`), and also writes a `note` column to `vessels`.
-2. Point the page at your project URL and **publishable (anon) key**, with Row Level Security enabled.
-3. Serve the folder as a static site (for example on Netlify).
+```mermaid
+flowchart LR
+    A[DNV reports a failing check] --> B[Open: Errors]
+    B --> C[Team records root cause and fix]
+    C --> D{DNV still reports it?}
+    D -->|yes| B
+    D -->|no, period still open| E[Pending]
+    D -->|no, period ended| F[Clean]
+```
+
+- **Clean is strict:** nothing failing *and* the reporting period has ended. Until then it stays Pending.
+- **No false fixes:** errors are only closed after a complete read of the dataset. A partial or failed sync closes nothing and is logged.
+- **Honest trends:** errors that existed before tracking began count as the opening balance, not as new.
+- **Early warning:** unusual spikes in new errors and errors that come back are flagged.
+- **Turnaround:** median and average time from raised to resolved.
+
+### Ownership and follow-up
+- Each vessel has a PIC, with an optional backup PIC kept in the Vessel Dictionary.
+- Take over, hand over and name change events are logged.
+- Regulatory status is tracked per vessel, regulation and year.
+- Contract deliverables are tracked alongside operations.
+- Access depends on the user's role and department.
+
+**Built with:** JavaScript, Netlify Functions (Node.js), PostgreSQL, Supabase, DNV Veracity API and Microsoft Graph email.
 
 ## Screenshots
 
-These show a newer internal version of GeoMonitor. Data Quality, Vessel Dictionary, Deliverables, User Management and some Vessel Tracker columns are not in this repository. Sensitive values are masked.
+Sensitive values are masked.
 
 ![Overview](docs/screens/geomonitor-1-overview.png)
 ![Vessel Tracker](docs/screens/geomonitor-2-vessel-tracker.png)
 ![PIC Monitor](docs/screens/geomonitor-3-pic-monitor.png)
 ![Data Quality](docs/screens/geomonitor-4-data-quality.png)
+
+## About the code in this repository
+
+An early single-page version: `index.html` reads and writes Supabase, with Excel / CSV upload, CSV export and an edit history. To run it:
+
+1. Create a Supabase project with `vessels` and `audit_log` tables. Do not rely on `schema.sql` as it stands: it is written in MySQL syntax and its columns differ from what the page uses. The page expects `field`, `old_val`, `new_val` and `by` in `audit_log` (plus `ts`), and also writes a `note` column to `vessels`.
+2. Point the page at your project URL and **publishable (anon) key**, with Row Level Security enabled.
+3. Serve the folder as a static site.
