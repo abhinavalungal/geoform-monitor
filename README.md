@@ -6,11 +6,11 @@
 
 > This page describes the current GeoMonitor, whose source is private. The code here is an [early version](#about-the-code-in-this-repository).
 
+![Overview](docs/screens/geomonitor-1-overview.png)
+
 ## My role
 
 I shaped the Overview, Vessel Tracker, PIC Monitor and Data Quality workflows, aligned the source data, and contributed to sync, validation, missing-IMO fallback and data-quality monitoring.
-
-![Overview](docs/screens/geomonitor-1-overview.png)
 
 ## The problem
 
