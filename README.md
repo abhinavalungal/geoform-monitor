@@ -9,7 +9,7 @@ A web dashboard for following up vessel emission reports: which vessels are appr
 - **PIC view**: status breakdown and approval rate per PIC.
 - **Issues**: error heatmap, frequency ranking and month-on-month trend.
 - **Analytics**: approval rate by principal, turnaround, and issues raised vs resolved.
-- **Import and export**: upload Excel or CSV, export to XLSX or CSV.
+- **Import and export**: upload Excel or CSV, export to CSV.
 - **Audit history**: a log of manual edits.
 
 ## How it works
