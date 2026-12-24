@@ -25,8 +25,8 @@ flowchart LR
 
 ## Setup
 
-1. Create a Supabase project with `vessels` and `audit_log` tables. `schema.sql` lists the columns, but it is written in MySQL syntax and needs adapting for PostgreSQL.
-2. In `index.html`, set `SB_URL` and `SB_ANON` to your project URL and **publishable (anon) key**, with Row Level Security enabled. Never put a secret key in the page.
+1. Create a Supabase project with `vessels` and `audit_log` tables. Do not rely on `schema.sql` as it stands: it is written in MySQL syntax and its columns differ from what the page uses. The page expects `field`, `old_val`, `new_val` and `by` in `audit_log` (plus `ts`), and also writes a `note` column to `vessels`.
+2. Point the page at your project URL and **publishable (anon) key**, with Row Level Security enabled.
 3. Serve the folder as a static site (for example on Netlify).
 
 ## Screenshots
