@@ -1,10 +1,27 @@
 # GeoMonitor
 
-**Emission reporting follow-up, automated.** GeoMonitor tells a maritime emissions team which vessels need action, who owns them and what is wrong with their regulatory data, without anyone checking vessel by vessel.
+**Emission reporting follow-up, automated.** GeoMonitor tells a maritime emissions team which vessels need action, who owns them and what is wrong with their regulatory data, without anyone checking vessel by vessel. It also follows error fixes, vessel handovers, regulatory status and contract deliverables.
 
 > This page describes the current GeoMonitor, whose source is private. The code here is an [early version](#about-the-code-in-this-repository).
 
 ![Overview](docs/screens/geomonitor-1-overview.png)
+
+## What it tracks
+
+| Area | What you can see |
+|---|---|
+| Report approvals | Whether each vessel is current, overdue or has no date |
+| Regulatory data errors | New, resolved and recurring errors, and how long each has been open |
+| Error fixes | Who reported it, the root cause, the corrective action and who resolved it |
+| Vessel handovers | Vessels taken over, handed over or renamed, with date, PIC and the other company |
+| Emission services | Services per vessel, service period, PIC and backup PIC |
+| Regulatory status | IMO DCS, IMO CII, EU MRV, EU ETS, UK MRV, UK ETS and FuelEU, by year |
+| Deliverables | Contract deliverables |
+| Team workload | Vessels and approval rate per person in charge (PIC) |
+| Gaps | Open remarks, and vessels missing an IMO number, PIC or department |
+| Account changes | A log of administrative actions |
+
+What each person sees and can change depends on their role and department.
 
 ## My role
 
@@ -38,6 +55,8 @@ flowchart LR
     D --> E[Overview, Vessel Tracker, PIC Monitor]
     D --> F[Data Quality and Error Solver]
     A -->|new voyage| G[Email to PIC]
+    T[Team entries: handovers, status, deliverables] --> C
+    C --> H[Vessel Dictionary and Deliverables]
 ```
 
 ### Approval status
@@ -64,13 +83,6 @@ flowchart LR
 - **Early warning:** unusual spikes in new errors and errors that come back are flagged.
 - **Turnaround:** median and average time from raised to resolved.
 
-### Ownership and follow-up
-- Each vessel has a PIC, with an optional backup PIC kept in the Vessel Dictionary.
-- Take over, hand over and name change events are logged.
-- Regulatory status is tracked per vessel, regulation and year.
-- Contract deliverables are tracked alongside operations.
-- Access depends on the user's role and department.
-
 **Built with:** JavaScript, Netlify Functions (Node.js), PostgreSQL, Supabase, DNV Veracity API and Microsoft Graph email.
 
 ## Screenshots
@@ -80,6 +92,10 @@ Sensitive values are masked.
 ![Vessel Tracker](docs/screens/geomonitor-2-vessel-tracker.png)
 ![PIC Monitor](docs/screens/geomonitor-3-pic-monitor.png)
 ![Data Quality](docs/screens/geomonitor-4-data-quality.png)
+
+![Vessel handovers, shown with made-up data](docs/screens/geomonitor-5-handover.png)
+
+*The handover screen is shown with made-up data.*
 
 ## About the code in this repository
 
