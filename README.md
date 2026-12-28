@@ -1,6 +1,6 @@
 # GeoMonitor
 
-**Emission reporting follow-up, automated.** GeoMonitor tells a maritime emissions team which vessels need action, who owns them and what is wrong with their regulatory data, without anyone checking vessel by vessel. It also follows error fixes, vessel handovers, regulatory status and contract deliverables.
+**Data quality and reporting follow-up, automated.** GeoMonitor syncs data from two APIs into PostgreSQL and tells an operations team which vessels need action, who owns them and what is wrong with their regulatory data, without anyone checking vessel by vessel. It also follows error fixes, vessel handovers, regulatory status and contract deliverables.
 
 ![Overview](docs/screens/geomonitor-1-overview.png)
 
