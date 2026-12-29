@@ -2,7 +2,11 @@
 
 **Data quality and reporting follow-up, automated.** GeoMonitor syncs data from two APIs into PostgreSQL and tells an operations team which vessels need action, who owns them and what is wrong with their regulatory data, without anyone checking vessel by vessel. It also follows error fixes, vessel handovers, regulatory status and contract deliverables.
 
-**In use:** GeoServe's emission team works with it.
+## Results
+
+- **In use:** GeoServe's emission team works with it.
+- **Always recent:** vessel reports refresh three times a day, and data-quality errors every hour.
+- **58 automated tests** cover the business rules.
 
 ![Overview](docs/screens/geomonitor-1-overview.png)
 
